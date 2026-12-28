@@ -1,0 +1,6 @@
+{
+  "name": "Konu.net",
+  "description": "Fikirden Etkiye: Güvenilir sosyal etki projelerini, vakıfları ve dernekleri keşfet ve destekle. Bağımsız bir dünya mümkün.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
