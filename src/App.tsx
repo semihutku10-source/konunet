@@ -110,17 +110,20 @@ export default function App() {
     const defaultDesc =
       'Bağımsız bir dünya mümkün. Doğrulanmış vakıf, dernek ve topluluk projelerini Konu.net’te keşfedin, inceleyin ve %0 komisyonla destek olun.';
     const origin = window.location.origin;
-    const defaultImage = `${origin}/og-image.jpg`;
+    const isLocalPreview = origin.includes('localhost') || origin.includes('127.0.0.1');
+    const canonicalOrigin = isLocalPreview ? 'https://www.konu.net' : origin;
+    const defaultImage = `${canonicalOrigin}/og-image.jpg`;
 
     const title = activeOrg ? `${activeOrg.shortName} | Konu.net` : defaultTitle;
     const description = activeOrg
       ? `${activeOrg.tagline} ${activeOrg.city} · ${activeOrg.category} · %0 platform komisyonuyla destek olun.`
       : defaultDesc;
-    const image =
-      activeOrg?.coverImage ? `${origin}${activeOrg.coverImage}` : defaultImage;
+    const image = activeOrg?.coverImage
+      ? `${canonicalOrigin}${activeOrg.coverImage}`
+      : defaultImage;
     const pageUrl = activeOrg
-      ? `${origin}${window.location.pathname}#${activeOrg.slug}`
-      : `${origin}${window.location.pathname}`;
+      ? `${canonicalOrigin}${window.location.pathname}#${activeOrg.slug}`
+      : `${canonicalOrigin}/`;
 
     document.title = title;
 
@@ -133,17 +136,12 @@ export default function App() {
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:image"]', image);
+    setMeta('meta[property="og:image:secure_url"]', image);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
     setMeta('meta[name="twitter:image"]', image);
-
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute('content', pageUrl);
+    setMeta('meta[name="twitter:url"]', pageUrl);
+    setMeta('meta[property="og:url"]', pageUrl);
   }, [activeOrg]);
 
   const totalSupporters = useMemo(
