@@ -465,7 +465,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0F172A] text-white text-sm font-medium shadow-lg"
+          className={`fixed left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0F172A] text-white text-sm font-medium shadow-lg ${
+            activeOrg ? 'bottom-20 lg:bottom-5' : 'bottom-5'
+          }`}
         >
           <Check className="w-4 h-4 text-[#10B981]" strokeWidth={2.5} />
           <span className="whitespace-nowrap">{toastMessage}</span>
